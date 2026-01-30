@@ -8,28 +8,39 @@ export default defineConfig({
   request: {},
   layout: {
     title: '@umijs/max',
+    menu: {
+      locale: false,
+    },
   },
   routes: [
     {
       path: '/',
-      redirect: '/home',
+      redirect: '/system',
     },
     {
-      name: '首页',
-      path: '/home',
-      component: './Home',
-    },
-    {
-      name: '权限演示',
-      path: '/access',
-      component: './Access',
-    },
-    {
-      name: ' CRUD 示例',
-      path: '/table',
-      component: './Table',
+      path: '/system',
+      name: '系统管理',
+      routes: [
+        {
+          path: '/system/sysrole',
+          name: '角色管理',
+          icon: 'TeamOutlined',
+          component: '@/pages/system/SysRole',
+        },
+        {
+          path: '/system/sysuser',
+          name: '用户管理',
+          icon: 'UserOutlined',
+          component: '@/pages/system/SysUser',
+        },
+        {
+          path: '/system/menu',
+          name: '菜单管理',
+          icon: 'MenuOutlined',
+          component: '@/pages/system/SysMenu',
+        },
+      ],
     },
   ],
   npmClient: 'pnpm',
 });
-
